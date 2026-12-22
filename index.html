@@ -63,4 +63,626 @@
             background-image: linear-gradient(transparent 95%, #DCE6F2 95%);
             background-size: 100% 2.8rem;
             line-height: 2.8rem;
-            box-shadow: 0 10px 30px -10px rgba(0, 84, 166, 0.12), 0 4
+            box-shadow: 0 10px 30px -10px rgba(0, 84, 166, 0.12), 0 4px 12px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Subtle Floating Heart Animation */
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-48px) scale(1.4);
+            }
+        }
+        .animate-float-heart {
+            animation: floatUp 0.8s ease-out forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0054A6;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-goodwill-lime/30 selection:text-goodwill-blueDark">
+
+    <!-- Reading Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-gray-200/70 z-50">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-goodwill-blue via-blue-500 to-goodwill-lime w-0 transition-all duration-100 ease-out"></div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-1.5 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-8 h-8 rounded-lg bg-goodwill-blue flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-goodwill-blueDark transition-colors">
+                    g
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold tracking-wider text-goodwill-blue uppercase leading-none">Goodwill Store</span>
+                    <span class="text-sm font-semibold text-gray-800 leading-tight hidden sm:inline">밀알복지재단 굿윌스토어</span>
+                </div>
+            </a>
+
+            <!-- Navigation Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Table of Contents Dropdown -->
+                <div class="relative">
+                    <button id="toc-toggle" type="button" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 bg-gray-100 hover:bg-goodwill-blueLight hover:text-goodwill-blue rounded-xl transition-colors" aria-expanded="false" aria-controls="toc-menu">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"></path></svg>
+                        <span>목차</span>
+                    </button>
+                    <div id="toc-menu" class="hidden absolute right-0 mt-2 w-64 sm:w-72 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50">
+                        <div class="px-4 py-2 text-xs font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100">인터뷰 목차</div>
+                        <a href="#intro" class="toc-link block px-4 py-2.5 text-sm text-gray-700 hover:bg-goodwill-blueLight hover:text-goodwill-blue transition-colors">들어가며</a>
+                        <a href="#chapter-1" class="toc-link block px-4 py-2.5 text-sm text-gray-700 hover:bg-goodwill-blueLight hover:text-goodwill-blue transition-colors">01. 16년의 인내로 만들어진 ‘정리의 왕’</a>
+                        <a href="#chapter-2" class="toc-link block px-4 py-2.5 text-sm text-gray-700 hover:bg-goodwill-blueLight hover:text-goodwill-blue transition-colors">02. 이제는 감사한 분들 바로 앞에서 일합니다</a>
+                        <a href="#chapter-3" class="toc-link block px-4 py-2.5 text-sm text-gray-700 hover:bg-goodwill-blueLight hover:text-goodwill-blue transition-colors">03. 함께 일하고 싶은 사람, 화선 씨</a>
+                        <a href="#chapter-4" class="toc-link block px-4 py-2.5 text-sm text-gray-700 hover:bg-goodwill-blueLight hover:text-goodwill-blue transition-colors">04. 기증자 여러분께 꼭 자랑하고 싶습니다</a>
+                    </div>
+                </div>
+
+                <!-- Font Size Controls -->
+                <div class="flex items-center bg-gray-100 rounded-xl p-0.5" role="group" aria-label="글자 크기 조절">
+                    <button id="font-decrease" type="button" class="px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-white hover:text-goodwill-blue rounded-lg transition-all" title="글자 작게">가-</button>
+                    <div class="w-px h-4 bg-gray-300"></div>
+                    <button id="font-increase" type="button" class="px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-white hover:text-goodwill-blue rounded-lg transition-all" title="글자 크게">가+</button>
+                </div>
+
+                <!-- Share / Copy Link Button -->
+                <button id="copy-link-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-goodwill-blue hover:bg-goodwill-blueDark rounded-xl shadow-sm transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                    <span class="hidden sm:inline">링크 복사</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-goodwill-blueLight/70 via-white to-goodwill-ivory pt-12 pb-10 sm:pt-20 sm:pb-14 border-b border-gray-200/60">
+        <!-- Decorative Background Shapes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-goodwill-lime/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-goodwill-blue/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
+            <!-- Category Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goodwill-blue text-white text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-goodwill-lime"></span>
+                <span>[직원 인터뷰]</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-snug sm:leading-tight mb-4">
+                기증자님께 꼭 자랑하고 싶습니다
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl font-medium text-goodwill-blue mb-10">
+                굿윌스토어 윤화선 장애직원 이야기
+            </p>
+
+            <!-- Summary Profile Card -->
+            <div class="bg-white/90 backdrop-blur-sm border border-gray-200/80 rounded-2xl p-5 sm:p-6 shadow-sm max-w-2xl mx-auto">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+                    <div class="flex flex-col items-center justify-center pt-2 sm:pt-0">
+                        <span class="text-xs font-medium text-gray-400 mb-1">입사 연도</span>
+                        <span class="text-base sm:text-lg font-bold text-gray-800">2011년</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center pt-2 sm:pt-0">
+                        <span class="text-xs font-medium text-gray-400 mb-1">근속 기간</span>
+                        <span class="text-base sm:text-lg font-bold text-goodwill-blue">16년</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center pt-3 sm:pt-0">
+                        <span class="text-xs font-medium text-gray-400 mb-1">소속 지점</span>
+                        <span class="text-sm sm:text-base font-bold text-gray-800">밀알도봉점</span>
+                        <span class="text-[11px] text-gray-500">영업팀 · 계산대</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center pt-3 sm:pt-0">
+                        <span class="text-xs font-medium text-gray-400 mb-1">별명</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-bold bg-goodwill-limeLight text-green-800 border border-goodwill-lime/40">
+                            정리의 왕
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Article Container -->
+    <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <article id="article-content" class="article-body text-gray-800 space-y-10">
+
+            <!-- Introduction Section -->
+            <section id="intro" class="scroll-mt-24 space-y-6">
+                <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed font-normal border-l-4 border-goodwill-lime pl-5 py-1 bg-white/60 rounded-r-xl">
+                    한 직장에서 16년을 보낸다는 건 어떤 의미일까요? 인터뷰를 앞두고 윤화선 사원이 내민 것은 정갈한 글씨로 꾹꾹 눌러쓴 답변지였습니다. 한 줄 한 줄 정성껏 적어 내려간 문장에는 16년이라는 세월만큼이나 단단한 진심이 담겨 있었습니다.
+                </p>
+                <p>
+                    혼자 옷을 정리하는 것조차 서툴렀던 신입 시절을 지나, 이제는 매장 가장 앞자리에서 고객과 눈을 맞추는 베테랑이 되기까지. 묵묵히 자신의 자리를 지켜온 윤화선 사원의 이야기를 전합니다.
+                </p>
+
+                <!-- Photo 01 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-01.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 01. 정갈한 손글씨로 마음을 준비한 인터뷰의 시작
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-200/80 my-10">
+
+            <!-- Chapter 1 -->
+            <section id="chapter-1" class="scroll-mt-24 space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-block text-xs font-bold tracking-widest text-goodwill-blue uppercase bg-goodwill-blueLight px-3 py-1 rounded-full">Chapter 01</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                        16년의 인내로 만들어진 ‘정리의 왕’
+                    </h2>
+                </div>
+
+                <p>
+                    2011년 밀알복지재단 굿윌스토어가 첫발을 떼던 무렵, 윤화선 사원은 밀알송파점에서 일을 시작했습니다. 경기도 의정부에서 서울 송파구까지 편도 1시간 40분. 왕복 3시간이 넘는 출퇴근길을 3년 동안 오갔습니다. 긴 출근길에 지쳐 그만둘까 고민한 적도 많았지만, 화선 씨는 그 시간을 묵묵히 버텨냈습니다.
+                </p>
+
+                <!-- Photo 02 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-02.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 02. 지나고 나니 웃으며 꺼낼 수 있는 3년의 인내
+                    </figcaption>
+                </figure>
+
+                <!-- Pull Quote 1 -->
+                <blockquote class="relative bg-white rounded-2xl p-6 sm:p-8 border border-goodwill-blue/15 shadow-sm my-8">
+                    <div class="absolute -top-3.5 left-6 w-8 h-8 rounded-full bg-goodwill-blue text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">“</div>
+                    <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed pt-2">
+                        “출퇴근 말고는 밀알송파점도 좋았어요.<br class="hidden sm:inline">
+                        그래도 출근 시간이 너무 기니까 출근하기 싫어서 연차도 쓰고<br class="hidden sm:inline">
+                        중간에 그만둘까도 생각했죠.”
+                    </p>
+                </blockquote>
+
+                <p>
+                    그렇게 3년을 견딘 끝에 굿윌스토어 밀알도봉점이 문을 열었고, 화선 씨는 집에서 40분 거리인 도봉점으로 자리를 옮길 수 있었습니다. 한결 가벼워진 출근길 덕분에 이제는 하루하루가 행복하다고 말합니다.
+                </p>
+                <p>
+                    오랜 시간 고객과 가장 가까운 영업팀에서 일해온 화선 씨는 주로 의류 정리와 고객 응대를 맡아왔습니다. 처음에는 의류 하나 정리하는 데도 많은 도움이 필요했습니다. 실수도 하고 당황도 하며 느릿느릿 움직이던 손은, 주변의 따뜻한 도움과 본인의 꾸준한 노력이 더해져 이제 스스로 ‘정리의 왕’이라 자부할 만큼 능숙해졌습니다.
+                </p>
+
+                <!-- Photo 03 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-03.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 03. 꾸준한 노력으로 완성된 매장의 든든한 손길
+                    </figcaption>
+                </figure>
+
+                <!-- Pull Quote 2 -->
+                <blockquote class="relative bg-goodwill-limeLight/60 rounded-2xl p-6 sm:p-8 border border-goodwill-lime/40 shadow-sm my-8">
+                    <div class="absolute -top-3.5 left-6 w-8 h-8 rounded-full bg-goodwill-lime text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">“</div>
+                    <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed pt-2">
+                        “장애인근로지원 선생님도 계시고,<br class="hidden sm:inline">
+                        같이 함께할 수 있는 굿윌스토어 선생님들,<br class="hidden sm:inline">
+                        팀장님이 계셔서 많이 좋아진 것 같아요.<br class="hidden sm:inline">
+                        제 생각으로는 이제 ‘정리의 왕’이 되었습니다.”
+                    </p>
+                </blockquote>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-200/80 my-10">
+
+            <!-- Chapter 2 -->
+            <section id="chapter-2" class="scroll-mt-24 space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-block text-xs font-bold tracking-widest text-goodwill-blue uppercase bg-goodwill-blueLight px-3 py-1 rounded-full">Chapter 02</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                        이제는 감사한 분들 바로 앞에서 일합니다
+                    </h2>
+                </div>
+
+                <p>
+                    굿윌스토어 계산대에서는 장애직원을 마주하기가 쉽지 않습니다. 복잡한 포스(POS)기 조작과 다양한 고객 문의, 무엇보다 고객 한 분 한 분의 눈을 맞추며 진심을 담아 응대해야 하는 난이도 높은 업무이기 때문입니다.
+                </p>
+                <p>
+                    두 달 전, 윤화선 사원은 그동안 쌓아온 성실함을 토대로 드디어 계산대 앞에 서게 되었습니다.
+                </p>
+
+                <!-- Photo 04 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-04.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 04. 성실함으로 열어낸 새로운 도전, 계산대 업무
+                    </figcaption>
+                </figure>
+
+                <!-- Pull Quote 3 -->
+                <blockquote class="relative bg-white rounded-2xl p-6 sm:p-8 border border-goodwill-blue/15 shadow-sm my-8">
+                    <div class="absolute -top-3.5 left-6 w-8 h-8 rounded-full bg-goodwill-blue text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">“</div>
+                    <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed pt-2">
+                        “영업팀에서 할 수 있는 건 다 해보자<br class="hidden sm:inline">
+                        했는데 꿈을 거의 다 이뤘어요.<br class="hidden sm:inline">
+                        계산대 업무를 해보면서<br class="hidden sm:inline">
+                        여기가 내 진짜 자리다 생각하고 있어요.”
+                    </p>
+                </blockquote>
+
+                <p>
+                    인터뷰 자리에서와 계산대 앞에서의 화선 씨는 사뭇 달랐습니다. 조금 전까지 보였던 쑥스러운 모습은 온데간데없고, 매장을 찾은 고객들에게 환한 미소와 밝은 목소리로 친절하게 인사를 건네고 있었습니다. 이어지는 고객들의 문의에도 막힘없이 차분하게 답변을 이어갔습니다.
+                </p>
+                <p>
+                    그중에서도 가장 인상 깊었던 순간은, 의류 진열을 하던 다른 장애직원이 계산대까지 찾아와 화선 씨에게 모르는 부분을 물어보던 때였습니다.
+                </p>
+
+                <!-- Photo 05 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-05.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 05. 고객에게는 친절한 안내자로, 동료에게는 든든한 선배로
+                    </figcaption>
+                </figure>
+
+                <!-- Pull Quote 4 -->
+                <blockquote class="relative bg-goodwill-limeLight/60 rounded-2xl p-6 sm:p-8 border border-goodwill-lime/40 shadow-sm my-8">
+                    <div class="absolute -top-3.5 left-6 w-8 h-8 rounded-full bg-goodwill-lime text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">“</div>
+                    <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed pt-2">
+                        “동료 직원이 못하는 게 있으면 저한테 올 때가 있어요.<br class="hidden sm:inline">
+                        마음이 아픈 게 계산대 밖을 나갈 수 없어서<br class="hidden sm:inline">
+                        바로바로 도움을 못 주니까 그게 마음이 너무 아프더라고요.”
+                    </p>
+                </blockquote>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-200/80 my-10">
+
+            <!-- Chapter 3 -->
+            <section id="chapter-3" class="scroll-mt-24 space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-block text-xs font-bold tracking-widest text-goodwill-blue uppercase bg-goodwill-blueLight px-3 py-1 rounded-full">Chapter 03</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                        함께 일하고 싶은 사람, 화선 씨
+                    </h2>
+                </div>
+
+                <p>
+                    16년이라는 근속은 단순히 하루하루를 버티는 것만으로 이루어지지 않았습니다. 성실하게 살아가겠다는 매일의 다짐, 부족한 점은 배우고 채워가겠다는 태도, 어려운 순간을 이겨내고 성장하겠다는 책임감이 차곡차곡 쌓인 결과입니다.
+                </p>
+                <p>
+                    후배의 부탁 앞에서 번거로움이나 짜증 대신 ‘바로 도와주지 못해 미안하다’는 마음을 먼저 꺼내는 모습에서, 화선 씨가 어떻게 16년이라는 시간을 지켜왔는지 고스란히 느낄 수 있었습니다.
+                </p>
+
+                <!-- Photo 06 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-06.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 06. 16년의 성실함이 묻어나는 따뜻한 미소
+                    </figcaption>
+                </figure>
+
+                <!-- Pull Quote 5 -->
+                <blockquote class="relative bg-white rounded-2xl p-6 sm:p-8 border border-goodwill-blue/15 shadow-sm my-8">
+                    <div class="absolute -top-3.5 left-6 w-8 h-8 rounded-full bg-goodwill-blue text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">“</div>
+                    <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed pt-2">
+                        “후배들에게는 좋은 본보기가 되고<br class="hidden sm:inline">
+                        동료들에게는 함께 일하고 싶은 사람이 되고 싶습니다.”
+                    </p>
+                </blockquote>
+
+                <p class="font-medium text-gray-900 bg-white/80 p-5 rounded-2xl border border-gray-200/70">
+                    “윤화선 씨는 언제나 웃으며 성실하게 일하고, 주변 사람들에게 행복과 희망을 나누었던 사람이야.”
+                </p>
+                <p>
+                    화선 씨가 가장 듣고 싶어 하는 말이자 가장 큰 바람입니다. 굿윌스토어에서 일하며 받은 사랑을 아프리카 아동 후원으로 꾸준히 나누고 있는 화선 씨의 일상에서, 그 바람이 얼마나 진심인지 알 수 있었습니다.
+                </p>
+
+                <!-- Photo 07 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-07.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 07. 치유와 희망을 꿈꾸는 따뜻한 마음
+                    </figcaption>
+                </figure>
+
+                <!-- Pull Quote 6 -->
+                <blockquote class="relative bg-goodwill-limeLight/60 rounded-2xl p-6 sm:p-8 border border-goodwill-lime/40 shadow-sm my-8">
+                    <div class="absolute -top-3.5 left-6 w-8 h-8 rounded-full bg-goodwill-lime text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm">“</div>
+                    <p class="font-serif text-lg sm:text-xl text-gray-900 leading-relaxed pt-2">
+                        “저는 원래 아픈 사람을 치료해 주는 간호사가<br class="hidden sm:inline">
+                        되는 것이 꿈이었습니다.<br class="hidden sm:inline">
+                        지금도 아프리카 아동을 후원하며<br class="hidden sm:inline">
+                        또 다른 치유를 바라며 회사 일에 임하고 있습니다.”
+                    </p>
+                </blockquote>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-200/80 my-10">
+
+            <!-- Chapter 4: Handwritten Letter -->
+            <section id="chapter-4" class="scroll-mt-24 space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-block text-xs font-bold tracking-widest text-goodwill-blue uppercase bg-goodwill-blueLight px-3 py-1 rounded-full">Chapter 04</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                        기증자 여러분께 꼭 자랑하고 싶습니다
+                    </h2>
+                </div>
+
+                <p>
+                    마지막으로 화선 씨에게 ‘기증자분들께 자랑하고 싶은 일상의 변화’를 물었습니다. 16년의 시간 동안 마음속에 고이 담아두었던 화선 씨의 글을 그대로 전하며, 앞으로도 계속 성장할 그녀의 이야기를 마칩니다.
+                </p>
+
+                <!-- Photo 08 -->
+                <figure class="rounded-2xl overflow-hidden bg-white border border-gray-200/80 shadow-sm my-8">
+                    <img src="images/photo-08.jpg" alt="윤화선 사원 인터뷰 사진" class="w-full h-auto block">
+                    <figcaption class="px-5 py-3 bg-white/90 border-t border-gray-100 text-xs text-gray-500">
+                        Scene 08. 기증자 여러분께 전하는 16년의 감사와 진심
+                    </figcaption>
+                </figure>
+
+                <!-- Handwritten Letter Card (Lined Notebook UI) -->
+                <div class="relative my-10 pt-4">
+                    <!-- Decorative Masking Tape -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-7 bg-goodwill-lime/40 backdrop-blur-xs rotate-[-2deg] rounded-sm shadow-xs z-10 border border-goodwill-lime/30"></div>
+                    
+                    <div class="notebook-paper relative rounded-2xl border border-blue-100 px-6 sm:px-12 py-10 sm:py-12 overflow-hidden">
+                        <!-- Subtle Left Margin Line -->
+                        <div class="hidden sm:block absolute top-0 bottom-0 left-9 w-px bg-red-200/60"></div>
+
+                        <div class="relative sm:pl-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold tracking-wider text-goodwill-blue uppercase bg-goodwill-blueLight/80 px-3 py-1 rounded-full">From. 윤화선 사원</span>
+                                <span class="text-xs text-gray-400 font-medium">16년의 진심을 담아</span>
+                            </div>
+
+                            <div class="font-hand text-2xl sm:text-3xl text-slate-800 tracking-wide">
+                                <p class="mb-4">
+                                    “여러분이 기증해 주신 소중한 물건들이 제게 희망이 되었고 새로운 삶의 기회가 되었습니다. 여러분의 따뜻한 나눔 덕분에 저는 이렇게 건강하고 행복하게 일하며 살아가고 있습니다. 지난 16년 저에게 꿈과 희망을 선물해 주셔서 감사합니다.
+                                </p>
+                                <p class="mb-4">
+                                    앞으로도 감사하는 마음을 잊지 않고 맡은 자리에서 성실히 일하며 더 많이 웃고 더 행복하게 살아가겠습니다.
+                                </p>
+                                <p>
+                                    기증자 여러분, 여러분의 나눔이 저의 인생을 아름답게 바꾸어 주셨습니다. 정말 고맙습니다. 사랑합니다.”
+                                </p>
+                            </div>
+
+                            <div class="mt-8 flex justify-end items-center gap-2 text-goodwill-blue font-hand text-2xl">
+                                <span>— 굿윌스토어 밀알도봉점 윤화선 드림</span>
+                                <span class="text-red-400">♥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- Cheer / Empathy Interaction Section -->
+        <section class="mt-16 pt-10 border-t border-gray-200/80 text-center">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-gray-200/80 shadow-sm max-w-xl mx-auto">
+                <span class="inline-block text-xs font-bold text-goodwill-blue bg-goodwill-blueLight px-3 py-1 rounded-full mb-3">응원의 마음 전하기</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">윤화선 사원의 16년을 응원해 주세요</h3>
+                <p class="text-sm text-gray-500 mb-6">여러분의 따뜻한 공감이 굿윌스토어 장애직원들에게 큰 힘이 됩니다.</p>
+
+                <div class="relative inline-flex flex-col items-center">
+                    <button id="cheer-btn" type="button" class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-goodwill-blue to-blue-600 hover:from-goodwill-blueDark hover:to-goodwill-blue text-white font-bold text-base shadow-md hover:shadow-lg transition-all active:scale-95">
+                        <svg id="cheer-heart-icon" class="w-6 h-6 text-goodwill-lime transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span>응원하기</span>
+                        <span id="cheer-count" class="px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-extrabold">160</span>
+                    </button>
+                    <!-- Floating Hearts Container -->
+                    <div id="floating-hearts" class="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2"></div>
+                </div>
+
+                <div class="mt-6 flex justify-center">
+                    <button id="copy-link-bottom" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-goodwill-blue transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        <span>이 인터뷰 링크 복사해서 공유하기</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200/80 py-10 mt-8">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                    <span class="w-6 h-6 rounded-md bg-goodwill-blue text-white font-bold text-xs flex items-center justify-center">g</span>
+                    <span class="font-bold text-gray-800 text-sm">밀알복지재단 굿윌스토어</span>
+                </div>
+                <p class="text-xs text-gray-500">기증품으로 장애인의 자립을 돕는 직업재활시설</p>
+            </div>
+            <p class="text-xs text-gray-400">© Goodwill Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top-btn" type="button" aria-label="맨 위로 가기" class="fixed bottom-6 right-6 w-12 h-12 rounded-2xl bg-white text-goodwill-blue border border-gray-200 shadow-lg hover:bg-goodwill-blue hover:text-white transition-all duration-300 opacity-0 translate-y-4 pointer-events-none flex items-center justify-center z-40">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-gray-900/95 text-white text-sm font-medium shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+        <svg class="w-4 h-4 text-goodwill-lime shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-message">링크가 클립보드에 복사되었습니다.</span>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Reading Progress Bar & Scroll-to-Top Button
+            const progressBar = document.getElementById('reading-progress');
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+
+                if (scrollTop > 320) {
+                    scrollTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    scrollTopBtn.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    scrollTopBtn.classList.remove('opacity-100', 'translate-y-0');
+                }
+            }
+
+            window.addEventListener('scroll', updateScrollUI, { passive: true });
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 2. Table of Contents Dropdown Toggle
+            const tocToggle = document.getElementById('toc-toggle');
+            const tocMenu = document.getElementById('toc-menu');
+            const tocLinks = document.querySelectorAll('.toc-link');
+
+            tocToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = tocMenu.classList.toggle('hidden');
+                tocToggle.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            tocLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    tocMenu.classList.add('hidden');
+                    tocToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!tocMenu.contains(e.target) && !tocToggle.contains(e.target)) {
+                    tocMenu.classList.add('hidden');
+                    tocToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // 3. Font Size Adjustment (가- / 가+)
+            const fontDecreaseBtn = document.getElementById('font-decrease');
+            const fontIncreaseBtn = document.getElementById('font-increase');
+            const articleContent = document.getElementById('article-content');
+            const fontSizes = [0.9375, 1.0625, 1.1875, 1.3125];
+            let currentSizeIndex = 1;
+
+            function applyFontSize() {
+                articleContent.style.setProperty('--article-font-size', `${fontSizes[currentSizeIndex]}rem`);
+            }
+
+            fontDecreaseBtn.addEventListener('click', () => {
+                if (currentSizeIndex > 0) {
+                    currentSizeIndex--;
+                    applyFontSize();
+                    showToast('글자 크기를 작게 조절했습니다.');
+                }
+            });
+
+            fontIncreaseBtn.addEventListener('click', () => {
+                if (currentSizeIndex < fontSizes.length - 1) {
+                    currentSizeIndex++;
+                    applyFontSize();
+                    showToast('글자 크기를 크게 조절했습니다.');
+                }
+            });
+
+            // 4. Toast Notification Helper
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimer;
+
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2600);
+            }
+
+            // 5. Copy Link Function
+            function copyPageLink() {
+                const url = window.location.href;
+                const tempInput = document.createElement('textarea');
+                tempInput.value = url;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+
+                try {
+                    document.execCommand('copy');
+                    showToast('링크가 복사되었습니다! 원하는 곳에 붙여넣어 공유해 보세요.');
+                } catch (err) {
+                    showToast('링크 복사에 실패했습니다. 주소창의 URL을 복사해 주세요.');
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            }
+
+            document.getElementById('copy-link-btn').addEventListener('click', copyPageLink);
+            document.getElementById('copy-link-bottom').addEventListener('click', copyPageLink);
+
+            // 6. Cheer / Heart Counter Interaction
+            const cheerBtn = document.getElementById('cheer-btn');
+            const cheerCountEl = document.getElementById('cheer-count');
+            const floatingHearts = document.getElementById('floating-hearts');
+
+            let cheerCount = 160;
+            try {
+                const savedCount = localStorage.getItem('goodwill_yoon_cheer_count');
+                if (savedCount && !isNaN(parseInt(savedCount, 10))) {
+                    cheerCount = parseInt(savedCount, 10);
+                }
+            } catch (e) {
+                // Ignore storage errors in restricted environments
+            }
+            cheerCountEl.textContent = cheerCount.toLocaleString();
+
+            cheerBtn.addEventListener('click', () => {
+                cheerCount++;
+                cheerCountEl.textContent = cheerCount.toLocaleString();
+                try {
+                    localStorage.setItem('goodwill_yoon_cheer_count', String(cheerCount));
+                } catch (e) {
+                    // Ignore storage errors
+                }
+
+                const heart = document.createElement('span');
+                heart.textContent = '💚';
+                heart.className = 'absolute text-xl animate-float-heart select-none';
+                heart.style.left = `${(Math.random() - 0.5) * 40}px`;
+                floatingHearts.appendChild(heart);
+                setTimeout(() => heart.remove(), 800);
+
+                showToast('윤화선 사원에게 따뜻한 응원을 보냈습니다!');
+            });
+        });
+    </script>
+</body>
+</html>
